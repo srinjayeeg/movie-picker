@@ -9,7 +9,7 @@ type Screen = 'pick' | 'results';
 export default function App() {
   const [screen, setScreen] = useState<Screen>('pick');
   const [selected, setSelected] = useState<Set<number>>(new Set());
-  const { movies, loading, error, fetchbygenres } = useMovies();
+  const { movies, loading, error, fetchByGenres } = useMovies();
 
   const toggleGenre = (id: number) => {
     setSelected(prev => {
@@ -21,8 +21,9 @@ export default function App() {
   };
 
   const handleSubmit = async () => {
-    await fetchbygenres([...selected]);
+    await fetchByGenres([...selected]);
     setScreen('results');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBack = () => setScreen('pick');

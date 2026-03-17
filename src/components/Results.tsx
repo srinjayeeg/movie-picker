@@ -1,6 +1,8 @@
 import type { Movie } from '../types';
 import MovieCard from './Moviecard';
+import MovieModal from './MovieModal';
 import { GENRES } from './Genrepicker';
+import { useMovies } from '../hooks/moviesuse';
 
 interface Props {
     movies: Movie[];
@@ -9,6 +11,8 @@ interface Props {
 }
 
 export default function ResultsList({ movies, selectedGenreIds, onBack }: Props) {
+    const { details, detailsLoading, fetchDetails, clearDetails } = useMovies();
+
     const sorted = [...movies]
         .map(m => ({
             ...m,
@@ -52,11 +56,20 @@ export default function ResultsList({ movies, selectedGenreIds, onBack }: Props)
                                 rank={sorted.indexOf(movie) + 1}
                                 selectedGenreIds={selectedGenreIds}
                                 totalSelected={selectedGenreIds.length}
+                                onClick={() => fetchDetails(movie.id)}
                             />
                         ))}
                     </div>
                 ))}
             </div>
+
+            {(detailsLoading || details) && (
+                <MovieModal
+                    details={details}
+                    loading={detailsLoading}
+                    onClose={clearDetails}
+                />
+            )}
         </div>
     );
 }

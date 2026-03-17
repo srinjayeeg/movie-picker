@@ -1,21 +1,21 @@
 import type { Genre } from '../types';
 
 const GENRES: Genre[] = [
-    { id: 28, name: 'Action', icon: '⚡' },
-    { id: 12, name: 'Adventure', icon: '🌍' },
-    { id: 16, name: 'Animation', icon: '🎨' },
-    { id: 35, name: 'Comedy', icon: '😂' },
-    { id: 80, name: 'Crime', icon: '🔪' },
-    { id: 99, name: 'Documentary', icon: '🎥' },
-    { id: 18, name: 'Drama', icon: '🎭' },
-    { id: 10751, name: 'Family', icon: '👨‍👩‍👧‍👦' },
-    { id: 36, name: 'History', icon: '📜' },
-    { id: 27, name: 'Horror', icon: '👻' },
-    { id: 10402, name: 'Music', icon: '🎵' },
-    { id: 9648, name: 'Mystery', icon: '🔍' },
-    { id: 10749, name: 'Romance', icon: '💕' },
-    { id: 878, name: 'Science Fiction', icon: '🚀' },
-    { id: 10770, name: 'TV Movie', icon: '📺' },
+    { id: 28, name: 'Action'},
+    { id: 12, name: 'Adventure'},
+    { id: 16, name: 'Animation'},
+    { id: 35, name: 'Comedy'},
+    { id: 80, name: 'Crime'},
+    { id: 99, name: 'Documentary'},
+    { id: 18, name: 'Drama'},
+    { id: 10751, name: 'Family'},
+    { id: 36, name: 'History'},
+    { id: 27, name: 'Horror'},
+    { id: 10402, name: 'Music'},
+    { id: 9648, name: 'Mystery'},
+    { id: 10749, name: 'Romance'},
+    { id: 878, name: 'Science Fiction'},
+    { id: 10770, name: 'TV Movie'},
 ];
 
 interface Props {
@@ -39,7 +39,7 @@ export default function Genrepicker ({ selected, onChange, onSubmit, onClear }: 
                         onClick={() => onChange(g.id)}
                         disabled={!selected.has(g.id) && selected.size >= 5}
                     >
-                        <span>{g.icon}</span> {g.name}
+                        {g.name}
                     </button>
                 ))}
             </div>
