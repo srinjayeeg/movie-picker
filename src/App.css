@@ -2,7 +2,7 @@
 
 body {
   font-family: system-ui, sans-serif;
-  background-image: url(public/movie-bg.png);
+  background-image: url(/movie-bg.png);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
